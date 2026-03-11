@@ -1,0 +1,10 @@
+[package]
+org = "wso2"
+name = "new_shopify_order_to_slack"
+version = "0.1.0"
+distribution= "2201.13.1"
+title = "new-shopify-order-to-slack"
+
+[build-options]
+sticky = true
+
