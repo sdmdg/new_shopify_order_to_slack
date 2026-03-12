@@ -17,7 +17,7 @@ The following should be done after deploying the integration, and the endpoint U
 3. In the **Create webhook** form, select the following options:
     - **Event**: Select **Order creation** from the dropdown menu.
     - **Format**: Choose **JSON** as the format for the webhook payload.
-    - **URL**: Enter the deployed integration's endpoint URL.
+    - **URL**: Enter the deployed integration's endpoint URL
 4. Go back to the Integration Overview page, and click on **Configure Security**. Disable **OAuth2** and click on **Apply**.
 
 </details>
@@ -42,7 +42,7 @@ The following should be done after deploying the integration, and the endpoint U
 
 1. `customMessage`: 
     - The text template to use for the Slack notification. 
-    - Use `<br>` to indicate line breaks if the editor requires a single line of text.
+    - Use `<br>` to indicate line breaks.
     - You can use the following placeholders to inject live data from the webhook:
         - `{orderId}`: The Shopify order number
         - `{customerName}`: Full name of the customer
@@ -58,5 +58,9 @@ The following should be done after deploying the integration, and the endpoint U
         - `{fulfillmentStatus}`: Shipping status (e.g., unfulfilled)
         - `{createdAt}`: Timestamp of the order
         - `{currency}`: The currency code (e.g., USD)
+
+2. `minimumOrderPrice`:
+    - The minimum order price threshold.
+    - Only send Slack notifications for orders above this amount (default: `0` to send all).
 
 </details>
