@@ -10,6 +10,14 @@ service shopify:OrdersService on shopifyListener {
         // Extract order details from the event
         OrderDetails orderDetails = extractOrderDetails(event);
 
+        // Check if order price meets the minimum threshold
+        decimal orderPrice = check decimal:fromString(orderDetails.orderTotalPrice);
+        decimal minPrice = <decimal>minimumOrderPrice;
+        if orderPrice < minPrice {
+            log:printInfo(string `Order price ${orderPrice} is below minimum threshold ${minPrice}. Skipping notification.`);
+            return;
+        }
+
         // Build the Slack message using the custom template
         string slackMessage = buildSlackMessage(orderDetails, customMessage);
 
